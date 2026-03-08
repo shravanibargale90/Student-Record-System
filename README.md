@@ -9,7 +9,7 @@
 ---
 
 ## 🌐 Live Demo
-👉 **[View StudentS Live](https://yourusername.github.io/students)**
+👉 **[View StudentS Live](https://shravanibargale90.github.io/Student-Record-System/student_demo.html)**
 
 ---
 
