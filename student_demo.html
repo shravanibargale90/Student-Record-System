@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>StudentS — Record System by Shravani</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#f5f4f0;
+  --bg2:#eeece7;
+  --white:#ffffff;
+  --surface:#fafaf8;
+  --border:#e0ddd6;
+  --border2:#d0cdc4;
+
+  --ink:#1a1916;
+  --ink2:#4a4740;
+  --ink3:#8a8780;
+  --ink4:#b0ada6;
+
+  --teal:#0d7f6e;
+  --teal2:#0a6359;
+  --teal-pale:#e8f5f3;
+  --teal-mid:rgba(13,127,110,0.12);
+
+  --red:#c94040;
+  --red-pale:#fdf0f0;
+  --amber:#c97d0d;
+  --amber-pale:#fdf5e8;
+  --blue:#2b5cad;
+  --blue-pale:#edf2fb;
+
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow:0 4px 12px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:0 12px 32px rgba(0,0,0,0.1),0 4px 8px rgba(0,0,0,0.06);
+}
+
+html,body{width:100%;min-height:100vh;background:var(--bg);font-family:'Outfit',sans-serif;color:var(--ink);overflow-x:hidden;}
+
+/* SUBTLE BG TEXTURE */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%231a1916' fill-opacity='0.018'%3E%3Ccircle cx='20' cy='20' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+
+.app{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh;}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  padding:0 32px;
+  height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+  box-shadow:var(--shadow-sm);
+}
+
+.topbar-left{display:flex;align-items:center;gap:16px;}
+
+.brand-mark{
+  display:flex;align-items:center;gap:8px;
+}
+.brand-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Instrument Serif',serif;
+  font-size:1rem;color:#fff;font-style:italic;
+  box-shadow:0 2px 6px rgba(13,127,110,0.3);
+}
+.brand-name{
+  font-family:'Instrument Serif',serif;
+  font-size:1.25rem;color:var(--ink);letter-spacing:-0.3px;
+}
+.brand-name em{color:var(--teal);font-style:italic;}
+
+.topbar-sep{width:1px;height:22px;background:var(--border2);}
+
+.topbar-subtitle{font-size:0.72rem;letter-spacing:1.5px;color:var(--ink3);text-transform:uppercase;font-weight:400;}
+
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.pill{
+  font-family:'Geist Mono',monospace;
+  font-size:0.58rem;letter-spacing:1px;padding:4px 10px;
+  border-radius:20px;border:1px solid;font-weight:500;text-transform:uppercase;
+}
+.pill-c{border-color:rgba(13,127,110,0.3);color:var(--teal);background:var(--teal-pale);}
+.pill-f{border-color:rgba(43,92,173,0.3);color:var(--blue);background:var(--blue-pale);}
+
+/* ── LAYOUT ── */
+.layout{display:flex;flex:1;}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:260px;flex-shrink:0;
+  background:var(--white);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:sticky;top:60px;height:calc(100vh - 60px);
+  overflow-y:auto;
+}
+
+.sidebar-section{padding:20px 16px 8px;}
+.sidebar-label{font-size:0.58rem;letter-spacing:2.5px;color:var(--ink4);text-transform:uppercase;font-weight:600;padding:0 8px;margin-bottom:6px;}
+
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:8px;cursor:pointer;
+  transition:all 0.15s;border:1px solid transparent;
+  margin-bottom:2px;
+}
+.nav-item:hover{background:var(--bg2);border-color:var(--border);}
+.nav-item.active{background:var(--teal-pale);border-color:rgba(13,127,110,0.2);}
+.nav-item.active .nav-icon{color:var(--teal);}
+.nav-item.active .nav-text{color:var(--teal);font-weight:500;}
+.nav-icon{font-size:0.9rem;width:20px;text-align:center;color:var(--ink3);}
+.nav-text{font-size:0.82rem;color:var(--ink2);}
+.nav-badge{margin-left:auto;background:var(--teal);color:#fff;font-family:'Geist Mono',monospace;font-size:0.58rem;padding:2px 7px;border-radius:20px;}
+
+.sidebar-stats{
+  margin-top:auto;padding:16px;
+  border-top:1px solid var(--border);
+}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;}
+.stat-label{font-size:0.72rem;color:var(--ink3);}
+.stat-val{font-family:'Geist Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--ink);}
+
+/* ── MAIN CONTENT ── */
+.main{flex:1;padding:32px;max-width:100%;overflow-x:hidden;}
+
+/* ── PAGE HEADER ── */
+.page-header{margin-bottom:28px;}
+.page-title{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--ink);letter-spacing:-0.5px;line-height:1.1;}
+.page-desc{font-size:0.82rem;color:var(--ink3);margin-top:6px;letter-spacing:0.2px;}
+
+/* ── STAT CARDS ROW ── */
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+.stat-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:12px;padding:18px 20px;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow 0.2s;
+}
+.stat-card:hover{box-shadow:var(--shadow);}
+.sc-label{font-size:0.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;font-weight:500;}
+.sc-value{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--ink);line-height:1;}
+.sc-sub{font-size:0.68rem;color:var(--ink4);margin-top:4px;}
+.sc-icon{float:right;font-size:1.4rem;margin-top:-2px;}
+
+/* ── SECTION CARD ── */
+.section-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow-sm);margin-bottom:20px;
+}
+.sc-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px;border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+.sc-title{
+  font-family:'Instrument Serif',serif;
+  font-size:1rem;color:var(--ink);display:flex;align-items:center;gap:8px;
+}
+.sc-title-icon{
+  width:26px;height:26px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;font-size:0.75rem;
+}
+.icon-teal{background:var(--teal-pale);color:var(--teal);}
+.icon-red{background:var(--red-pale);color:var(--red);}
+.icon-amber{background:var(--amber-pale);color:var(--amber);}
+.sc-body{padding:24px;}
+
+/* ── FORM ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group.full{grid-column:span 2;}
+.form-label{font-size:0.72rem;font-weight:600;letter-spacing:0.5px;color:var(--ink2);text-transform:uppercase;}
+.form-input{
+  padding:10px 14px;border:1.5px solid var(--border2);border-radius:8px;
+  font-family:'Outfit',sans-serif;font-size:0.88rem;color:var(--ink);
+  background:var(--surface);transition:all 0.15s;outline:none;
+}
+.form-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,127,110,0.1);background:#fff;}
+.form-input::placeholder{color:var(--ink4);}
+.form-input.error{border-color:var(--red);box-shadow:0 0 0 3px rgba(201,64,64,0.08);}
+
+.marks-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.mark-group{display:flex;flex-direction:column;gap:4px;}
+.mark-label{font-size:0.62rem;font-weight:600;letter-spacing:0.5px;color:var(--ink3);text-transform:uppercase;text-align:center;}
+.mark-input{
+  padding:8px 6px;border:1.5px solid var(--border2);border-radius:7px;
+  font-family:'Geist Mono',monospace;font-size:0.9rem;color:var(--ink);
+  background:var(--surface);text-align:center;outline:none;transition:all 0.15s;
+}
+.mark-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,127,110,0.1);background:#fff;}
+
+.form-actions{display:flex;gap:10px;margin-top:20px;}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 20px;border-radius:8px;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:0.82rem;font-weight:500;
+  border:1.5px solid transparent;transition:all 0.15s;letter-spacing:0.2px;
+  outline:none;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 2px 8px rgba(13,127,110,0.25);}
+.btn-primary:hover{background:var(--teal2);border-color:var(--teal2);}
+.btn-ghost{background:transparent;color:var(--ink2);border-color:var(--border2);}
+.btn-ghost:hover{background:var(--bg2);border-color:var(--border2);}
+.btn-danger{background:var(--red-pale);color:var(--red);border-color:rgba(201,64,64,0.25);}
+.btn-danger:hover{background:#fae0e0;border-color:rgba(201,64,64,0.4);}
+.btn-sm{padding:6px 14px;font-size:0.75rem;}
+
+/* ── SEARCH BAR ── */
+.search-bar{
+  display:flex;gap:10px;align-items:center;
+  padding:16px 24px;border-bottom:1px solid var(--border);
+}
+.search-wrap{position:relative;flex:1;}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink4);font-size:0.85rem;}
+.search-input{
+  width:100%;padding:9px 14px 9px 36px;
+  border:1.5px solid var(--border2);border-radius:8px;
+  font-family:'Outfit',sans-serif;font-size:0.85rem;color:var(--ink);
+  background:var(--surface);outline:none;transition:all 0.15s;
+}
+.search-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,127,110,0.1);background:#fff;}
+.filter-select{
+  padding:9px 14px;border:1.5px solid var(--border2);border-radius:8px;
+  font-family:'Outfit',sans-serif;font-size:0.82rem;color:var(--ink2);
+  background:var(--surface);outline:none;cursor:pointer;
+  appearance:none;padding-right:28px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8780' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:var(--bg2);}
+th{
+  padding:10px 16px;text-align:left;
+  font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;
+  font-weight:600;color:var(--ink3);border-bottom:2px solid var(--border2);
+  white-space:nowrap;
+}
+td{
+  padding:12px 16px;border-bottom:1px solid var(--border);
+  font-size:0.83rem;color:var(--ink2);vertical-align:middle;
+}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(13,127,110,0.025);}
+
+.td-name{font-weight:500;color:var(--ink);}
+.td-id{font-family:'Geist Mono',monospace;font-size:0.75rem;color:var(--ink3);}
+.td-pct{font-family:'Geist Mono',monospace;font-size:0.82rem;font-weight:600;}
+
+/* grade badges */
+.grade-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:6px;
+  font-family:'Geist Mono',monospace;font-size:0.72rem;font-weight:700;
+}
+.g-O{background:#d1fae5;color:#065f46;}
+.g-A{background:#dbeafe;color:#1e40af;}
+.g-B{background:#ede9fe;color:#5b21b6;}
+.g-C{background:#fef3c7;color:#92400e;}
+.g-D{background:#ffedd5;color:#9a3412;}
+.g-F{background:#fee2e2;color:#991b1b;}
+
+.td-actions{display:flex;gap:6px;}
+.act-btn{
+  padding:5px 10px;border-radius:6px;border:1.5px solid;cursor:pointer;
+  font-size:0.7rem;font-family:'Outfit',sans-serif;font-weight:500;
+  transition:all 0.15s;
+}
+.act-edit{border-color:rgba(13,127,110,0.3);color:var(--teal);background:var(--teal-pale);}
+.act-edit:hover{background:var(--teal);color:#fff;}
+.act-del{border-color:rgba(201,64,64,0.25);color:var(--red);background:var(--red-pale);}
+.act-del:hover{background:var(--red);color:#fff;}
+
+.empty-state{text-align:center;padding:56px 24px;}
+.empty-icon{font-size:2.5rem;margin-bottom:12px;}
+.empty-title{font-family:'Instrument Serif',serif;font-size:1.1rem;color:var(--ink2);margin-bottom:4px;}
+.empty-desc{font-size:0.78rem;color:var(--ink4);}
+
+/* ── TOAST ── */
+.toast-stack{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:8px;z-index:999;}
+.toast{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 18px;border-radius:10px;
+  font-size:0.8rem;font-weight:500;min-width:260px;
+  box-shadow:var(--shadow-lg);
+  animation:toastIn 0.3s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.toast-success{background:var(--teal);color:#fff;}
+.toast-error{background:var(--red);color:#fff;}
+.toast-info{background:var(--ink);color:#fff;}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(6px);z-index:500;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.2s;
+  padding:20px;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--white);border-radius:16px;width:100%;max-width:560px;
+  box-shadow:var(--shadow-lg);
+  transform:scale(0.96) translateY(8px);
+  transition:transform 0.25s cubic-bezier(0.16,1,0.3,1);
+  max-height:90vh;overflow-y:auto;
+}
+.modal-overlay.open .modal{transform:scale(1) translateY(0);}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 24px;border-bottom:1px solid var(--border);
+}
+.modal-title{font-family:'Instrument Serif',serif;font-size:1.2rem;color:var(--ink);}
+.modal-close{
+  width:30px;height:30px;border-radius:7px;border:1.5px solid var(--border2);
+  background:var(--surface);color:var(--ink3);cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;transition:all 0.15s;
+}
+.modal-close:hover{background:var(--bg2);color:var(--ink);}
+.modal-body{padding:24px;}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;}
+
+/* ── STATS SECTION ── */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.stats-block{background:var(--bg2);border-radius:10px;padding:16px 20px;border:1px solid var(--border);}
+.sb-label{font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;font-weight:600;}
+.sb-value{font-family:'Instrument Serif',serif;font-size:1.8rem;color:var(--ink);}
+.sb-sub{font-size:0.72rem;color:var(--ink4);margin-top:2px;}
+
+.grade-bars{margin-top:8px;}
+.grade-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.grade-bar-label{font-family:'Geist Mono',monospace;font-size:0.68rem;width:16px;font-weight:700;}
+.grade-bar-track{flex:1;height:8px;background:var(--border);border-radius:20px;overflow:hidden;}
+.grade-bar-fill{height:100%;border-radius:20px;transition:width 0.6s ease;}
+.grade-bar-count{font-family:'Geist Mono',monospace;font-size:0.65rem;color:var(--ink3);width:20px;text-align:right;}
+
+/* ── PROGRESS BAR ── */
+.pct-bar{height:4px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:4px;}
+.pct-fill{height:100%;border-radius:20px;transition:width 0.4s ease;}
+
+/* ── PAGE TRANSITIONS ── */
+.page{display:none;}
+.page.active{display:block;animation:pageIn 0.25s ease both;}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+  .sidebar{display:none;}
+  .stat-cards{grid-template-columns:1fr 1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .form-group.full{grid-column:span 1;}
+  .marks-grid{grid-template-columns:repeat(3,1fr);}
+  .stats-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .main{padding:16px;}
+  .topbar{padding:0 16px;}
+  .stat-cards{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="brand-mark">
+      <div class="brand-icon">S</div>
+      <div class="brand-name">Student<em>S</em></div>
+    </div>
+    <div class="topbar-sep"></div>
+    <div class="topbar-subtitle">Record Management System</div>
+  </div>
+  <div class="topbar-right">
+    <span class="pill pill-c">C LANG</span>
+    <span class="pill pill-f">FILE I/O</span>
+  </div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-label">Navigation</div>
+    <div class="nav-item active" onclick="showPage('dashboard',this)">
+      <span class="nav-icon">⊞</span>
+      <span class="nav-text">Dashboard</span>
+    </div>
+    <div class="nav-item" onclick="showPage('add',this)">
+      <span class="nav-icon">＋</span>
+      <span class="nav-text">Add Student</span>
+    </div>
+    <div class="nav-item" onclick="showPage('records',this)">
+      <span class="nav-icon">☰</span>
+      <span class="nav-text">All Records</span>
+      <span class="nav-badge" id="nav-count">0</span>
+    </div>
+    <div class="nav-item" onclick="showPage('search',this)">
+      <span class="nav-icon">⌕</span>
+      <span class="nav-text">Search</span>
+    </div>
+    <div class="nav-item" onclick="showPage('stats',this)">
+      <span class="nav-icon">◈</span>
+      <span class="nav-text">Statistics</span>
+    </div>
+  </div>
+
+  <div class="sidebar-stats">
+    <div class="sidebar-label" style="padding:0;margin-bottom:10px;">Quick Stats</div>
+    <div class="stat-row"><span class="stat-label">Total</span><span class="stat-val" id="qs-total">0</span></div>
+    <div class="stat-row"><span class="stat-label">Average %</span><span class="stat-val" id="qs-avg">—</span></div>
+    <div class="stat-row"><span class="stat-label">Toppers (O)</span><span class="stat-val" id="qs-top">0</span></div>
+    <div class="stat-row"><span class="stat-label">At Risk (F)</span><span class="stat-val" id="qs-fail">0</span></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- DASHBOARD PAGE -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div class="page-title">Dashboard</div>
+      <div class="page-desc">Overview of student records — Structures & File I/O in C · by Shravani</div>
+    </div>
+
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="sc-label">Total Students</div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+          <div class="sc-value" id="dash-total">0</div>
+          <div class="sc-icon">👥</div>
+        </div>
+        <div class="sc-sub">Registered records</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">Class Average</div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+          <div class="sc-value" id="dash-avg">—</div>
+          <div class="sc-icon">📊</div>
+        </div>
+        <div class="sc-sub">Overall percentage</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">Top Score</div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+          <div class="sc-value" id="dash-top">—</div>
+          <div class="sc-icon">🏆</div>
+        </div>
+        <div class="sc-sub" id="dash-top-name">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">Pass Rate</div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+          <div class="sc-value" id="dash-pass">—</div>
+          <div class="sc-icon">✅</div>
+        </div>
+        <div class="sc-sub">Students ≥ 40%</div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="sc-header">
+        <div class="sc-title">
+          <span class="sc-title-icon icon-teal">★</span>
+          Recent Records
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="showPage('records',document.querySelectorAll('.nav-item')[2])">View All →</button>
+      </div>
+      <div class="sc-body" style="padding:0;">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>ID</th><th>Name</th><th>Branch</th><th>Percentage</th><th>Grade</th>
+            </tr></thead>
+            <tbody id="dash-table-body"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="dash-empty" style="display:none;">
+          <div class="empty-icon">📂</div>
+          <div class="empty-title">No records yet</div>
+          <div class="empty-desc">Add your first student to get started</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD PAGE -->
+  <div class="page" id="page-add">
+    <div class="page-header">
+      <div class="page-title">Add Student</div>
+      <div class="page-desc">Create a new student record with marks and details</div>
+    </div>
+    <div class="section-card">
+      <div class="sc-header">
+        <div class="sc-title"><span class="sc-title-icon icon-teal">＋</span> Student Details</div>
+      </div>
+      <div class="sc-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Student ID *</label>
+            <input type="number" class="form-input" id="add-id" placeholder="e.g. 1001"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Age *</label>
+            <input type="number" class="form-input" id="add-age" placeholder="e.g. 20" min="10" max="40"/>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-input" id="add-name" placeholder="e.g. Priya Sharma"/>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Branch / Department *</label>
+            <input type="text" class="form-input" id="add-branch" placeholder="e.g. Computer Science"/>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Subject Marks (out of 100)</label>
+            <div class="marks-grid">
+              <div class="mark-group"><div class="mark-label">Math</div><input type="number" class="mark-input" id="m0" placeholder="0" min="0" max="100"/></div>
+              <div class="mark-group"><div class="mark-label">Physics</div><input type="number" class="mark-input" id="m1" placeholder="0" min="0" max="100"/></div>
+              <div class="mark-group"><div class="mark-label">Chemistry</div><input type="number" class="mark-input" id="m2" placeholder="0" min="0" max="100"/></div>
+              <div class="mark-group"><div class="mark-label">CS</div><input type="number" class="mark-input" id="m3" placeholder="0" min="0" max="100"/></div>
+              <div class="mark-group"><div class="mark-label">English</div><input type="number" class="mark-input" id="m4" placeholder="0" min="0" max="100"/></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE PREVIEW -->
+        <div id="add-preview" style="display:none;margin-top:20px;padding:16px;background:var(--teal-pale);border:1px solid rgba(13,127,110,0.2);border-radius:10px;">
+          <div style="font-size:0.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;font-weight:600;">Live Preview</div>
+          <div style="display:flex;gap:24px;flex-wrap:wrap;">
+            <div><div style="font-size:0.65rem;color:var(--ink3);">PERCENTAGE</div><div style="font-family:'Geist Mono',monospace;font-size:1.5rem;font-weight:600;color:var(--ink)" id="prev-pct">—</div></div>
+            <div><div style="font-size:0.65rem;color:var(--ink3);">GRADE</div><div style="font-family:'Geist Mono',monospace;font-size:1.5rem;font-weight:700;" id="prev-grade">—</div></div>
+            <div style="flex:1;min-width:160px;"><div style="font-size:0.65rem;color:var(--ink3);margin-bottom:6px;">PROGRESS</div><div class="pct-bar"><div class="pct-fill" id="prev-bar" style="width:0%;background:var(--teal);"></div></div></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="addStudent()">✓ Save Record</button>
+          <button class="btn btn-ghost" onclick="clearAddForm()">✕ Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECORDS PAGE -->
+  <div class="page" id="page-records">
+    <div class="page-header">
+      <div class="page-title">All Records</div>
+      <div class="page-desc">View, edit and manage all student records</div>
+    </div>
+    <div class="section-card">
+      <div class="search-bar">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" class="search-input" id="search-input" placeholder="Search by name, ID or branch…" oninput="filterRecords()"/>
+        </div>
+        <select class="filter-select" id="grade-filter" onchange="filterRecords()">
+          <option value="">All Grades</option>
+          <option>O</option><option>A</option><option>B</option>
+          <option>C</option><option>D</option><option>F</option>
+        </select>
+        <select class="filter-select" id="sort-filter" onchange="filterRecords()">
+          <option value="id">Sort: ID</option>
+          <option value="name">Sort: Name</option>
+          <option value="pct-desc">Sort: % High→Low</option>
+          <option value="pct-asc">Sort: % Low→High</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Name</th><th>Age</th><th>Branch</th>
+            <th>Marks</th><th>%</th><th>Grade</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="records-empty" style="display:none;">
+        <div class="empty-icon">🗃️</div>
+        <div class="empty-title">No students found</div>
+        <div class="empty-desc">Try adjusting your search or add a new student</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH PAGE -->
+  <div class="page" id="page-search">
+    <div class="page-header">
+      <div class="page-title">Search</div>
+      <div class="page-desc">Find students by ID or name</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+      <div class="section-card">
+        <div class="sc-header"><div class="sc-title"><span class="sc-title-icon icon-teal">#</span>Search by ID</div></div>
+        <div class="sc-body">
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label">Student ID</label>
+            <input type="number" class="form-input" id="sid-input" placeholder="Enter ID"/>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="searchById()">Search</button>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="sc-header"><div class="sc-title"><span class="sc-title-icon icon-amber">A</span>Search by Name</div></div>
+        <div class="sc-body">
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label">Student Name</label>
+            <input type="text" class="form-input" id="sname-input" placeholder="Enter name"/>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="searchByName()">Search</button>
+        </div>
+      </div>
+    </div>
+    <div id="search-results"></div>
+  </div>
+
+  <!-- STATS PAGE -->
+  <div class="page" id="page-stats">
+    <div class="page-header">
+      <div class="page-title">Statistics</div>
+      <div class="page-desc">Class performance overview and grade distribution</div>
+    </div>
+    <div class="stats-grid" id="stats-content">
+      <div class="empty-state" style="grid-column:span 2;">
+        <div class="empty-icon">📉</div>
+        <div class="empty-title">No data yet</div>
+        <div class="empty-desc">Add students to see statistics</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+</div>
+
+<!-- MODAL (Edit) -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Edit Student Record</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">ID</label><input type="number" class="form-input" id="edit-id" disabled/></div>
+        <div class="form-group"><label class="form-label">Age</label><input type="number" class="form-input" id="edit-age"/></div>
+        <div class="form-group full"><label class="form-label">Full Name</label><input type="text" class="form-input" id="edit-name"/></div>
+        <div class="form-group full"><label class="form-label">Branch</label><input type="text" class="form-input" id="edit-branch"/></div>
+        <div class="form-group full">
+          <label class="form-label">Subject Marks</label>
+          <div class="marks-grid">
+            <div class="mark-group"><div class="mark-label">Math</div><input type="number" class="mark-input" id="em0" min="0" max="100"/></div>
+            <div class="mark-group"><div class="mark-label">Physics</div><input type="number" class="mark-input" id="em1" min="0" max="100"/></div>
+            <div class="mark-group"><div class="mark-label">Chemistry</div><input type="number" class="mark-input" id="em2" min="0" max="100"/></div>
+            <div class="mark-group"><div class="mark-label">CS</div><input type="number" class="mark-input" id="em3" min="0" max="100"/></div>
+            <div class="mark-group"><div class="mark-label">English</div><input type="number" class="mark-input" id="em4" min="0" max="100"/></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEdit()">✓ Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST STACK -->
+<div class="toast-stack" id="toast-stack"></div>
+
+<script>
+// ── DATA STORE ──
+let students = JSON.parse(localStorage.getItem('studentS_data') || '[]');
+let editingId = null;
+
+const GRADES = ['O','A','B','C','D','F'];
+const GRADE_COLORS = { O:'#059669', A:'#2563eb', B:'#7c3aed', C:'#d97706', D:'#ea580c', F:'#dc2626' };
+const GRADE_MIN = { O:90, A:75, B:60, C:50, D:40, F:0 };
+
+function calcPct(marks) { return marks.reduce((a,b)=>a+b,0)/marks.length; }
+function calcGrade(pct) {
+  if(pct>=90)return'O'; if(pct>=75)return'A'; if(pct>=60)return'B';
+  if(pct>=50)return'C'; if(pct>=40)return'D'; return'F';
+}
+function save() { localStorage.setItem('studentS_data', JSON.stringify(students)); }
+function fmtPct(p) { return p.toFixed(1)+'%'; }
+
+// ── NAVIGATION ──
+function showPage(page, navEl) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if(navEl) navEl.classList.add('active');
+  if(page==='dashboard') renderDashboard();
+  if(page==='records') renderRecords();
+  if(page==='stats') renderStats();
+}
+
+// ── ADD STUDENT ──
+function addStudent() {
+  const id = parseInt(document.getElementById('add-id').value);
+  const name = document.getElementById('add-name').value.trim();
+  const age = parseInt(document.getElementById('add-age').value);
+  const branch = document.getElementById('add-branch').value.trim();
+  const marks = [0,1,2,3,4].map(i=>parseFloat(document.getElementById('m'+i).value)||0);
+
+  if(!id||!name||!age||!branch) { toast('Please fill all required fields','error'); return; }
+  if(students.find(s=>s.id===id)) { toast('Student ID already exists','error'); return; }
+  if(marks.some(m=>m<0||m>100)) { toast('Marks must be between 0 and 100','error'); return; }
+
+  const pct = calcPct(marks);
+  const grade = calcGrade(pct);
+  students.push({ id, name, age, branch, marks, percentage: pct, grade });
+  save(); updateSidebar(); clearAddForm();
+  toast('Student added successfully ✓','success');
+  showPage('records', document.querySelectorAll('.nav-item')[2]);
+}
+
+function clearAddForm() {
+  ['add-id','add-name','add-age','add-branch'].forEach(id=>document.getElementById(id).value='');
+  [0,1,2,3,4].forEach(i=>document.getElementById('m'+i).value='');
+  document.getElementById('add-preview').style.display='none';
+}
+
+// Live preview
+['add-id','add-name','add-age','add-branch','m0','m1','m2','m3','m4'].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('input', updatePreview);
+});
+
+function updatePreview() {
+  const marks = [0,1,2,3,4].map(i=>parseFloat(document.getElementById('m'+i).value)||0);
+  const hasMarks = marks.some(m=>m>0);
+  if(!hasMarks) { document.getElementById('add-preview').style.display='none'; return; }
+  const pct = calcPct(marks);
+  const grade = calcGrade(pct);
+  document.getElementById('add-preview').style.display='block';
+  document.getElementById('prev-pct').textContent = fmtPct(pct);
+  const gEl = document.getElementById('prev-grade');
+  gEl.textContent = grade;
+  gEl.style.color = GRADE_COLORS[grade];
+  document.getElementById('prev-bar').style.width = pct+'%';
+  document.getElementById('prev-bar').style.background = GRADE_COLORS[grade];
+}
+
+// ── RENDER DASHBOARD ──
+function renderDashboard() {
+  const n = students.length;
+  document.getElementById('dash-total').textContent = n;
+  if(n===0){
+    document.getElementById('dash-avg').textContent='—';
+    document.getElementById('dash-top').textContent='—';
+    document.getElementById('dash-top-name').textContent='—';
+    document.getElementById('dash-pass').textContent='—';
+    document.getElementById('dash-table-body').innerHTML='';
+    document.getElementById('dash-empty').style.display='block';
+    return;
+  }
+  document.getElementById('dash-empty').style.display='none';
+  const avg = students.reduce((a,s)=>a+s.percentage,0)/n;
+  const topper = students.reduce((a,s)=>s.percentage>a.percentage?s:a);
+  const passRate = (students.filter(s=>s.grade!=='F').length/n*100).toFixed(0);
+  document.getElementById('dash-avg').textContent = fmtPct(avg);
+  document.getElementById('dash-top').textContent = fmtPct(topper.percentage);
+  document.getElementById('dash-top-name').textContent = topper.name;
+  document.getElementById('dash-pass').textContent = passRate+'%';
+
+  const recent = [...students].reverse().slice(0,5);
+  document.getElementById('dash-table-body').innerHTML = recent.map(s=>`
+    <tr>
+      <td><span class="td-id">#${s.id}</span></td>
+      <td><span class="td-name">${s.name}</span></td>
+      <td style="color:var(--ink3)">${s.branch}</td>
+      <td>
+        <span class="td-pct" style="color:${GRADE_COLORS[s.grade]}">${fmtPct(s.percentage)}</span>
+        <div class="pct-bar" style="margin-top:4px;"><div class="pct-fill" style="width:${s.percentage}%;background:${GRADE_COLORS[s.grade]};"></div></div>
+      </td>
+      <td><span class="grade-badge g-${s.grade}">${s.grade}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ── RENDER RECORDS ──
+function renderRecords(data) {
+  const list = data || [...students];
+  const body = document.getElementById('records-body');
+  const empty = document.getElementById('records-empty');
+  if(list.length===0){ body.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  body.innerHTML = list.map(s=>`
+    <tr>
+      <td><span class="td-id">#${s.id}</span></td>
+      <td><span class="td-name">${s.name}</span></td>
+      <td>${s.age}</td>
+      <td style="color:var(--ink3)">${s.branch}</td>
+      <td><span style="font-family:'Geist Mono',monospace;font-size:0.72rem;color:var(--ink3)">${s.marks.map(m=>m.toFixed(0)).join(' · ')}</span></td>
+      <td>
+        <span class="td-pct" style="color:${GRADE_COLORS[s.grade]}">${fmtPct(s.percentage)}</span>
+        <div class="pct-bar"><div class="pct-fill" style="width:${s.percentage}%;background:${GRADE_COLORS[s.grade]};"></div></div>
+      </td>
+      <td><span class="grade-badge g-${s.grade}">${s.grade}</span></td>
+      <td>
+        <div class="td-actions">
+          <button class="act-btn act-edit" onclick="openEdit(${s.id})">Edit</button>
+          <button class="act-btn act-del" onclick="deleteStudent(${s.id})">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterRecords() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const gf = document.getElementById('grade-filter').value;
+  const sf = document.getElementById('sort-filter').value;
+  let list = students.filter(s=>
+    (!q || s.name.toLowerCase().includes(q) || String(s.id).includes(q) || s.branch.toLowerCase().includes(q)) &&
+    (!gf || s.grade===gf)
+  );
+  if(sf==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sf==='pct-desc') list.sort((a,b)=>b.percentage-a.percentage);
+  else if(sf==='pct-asc') list.sort((a,b)=>a.percentage-b.percentage);
+  else list.sort((a,b)=>a.id-b.id);
+  renderRecords(list);
+}
+
+// ── EDIT ──
+function openEdit(id) {
+  const s = students.find(x=>x.id===id);
+  if(!s) return;
+  editingId = id;
+  document.getElementById('edit-id').value = s.id;
+  document.getElementById('edit-name').value = s.name;
+  document.getElementById('edit-age').value = s.age;
+  document.getElementById('edit-branch').value = s.branch;
+  s.marks.forEach((m,i)=>document.getElementById('em'+i).value=m);
+  document.getElementById('edit-modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('edit-modal').classList.remove('open'); editingId=null; }
+
+function saveEdit() {
+  const idx = students.findIndex(s=>s.id===editingId);
+  if(idx<0) return;
+  const marks = [0,1,2,3,4].map(i=>parseFloat(document.getElementById('em'+i).value)||0);
+  students[idx].name = document.getElementById('edit-name').value.trim();
+  students[idx].age = parseInt(document.getElementById('edit-age').value);
+  students[idx].branch = document.getElementById('edit-branch').value.trim();
+  students[idx].marks = marks;
+  students[idx].percentage = calcPct(marks);
+  students[idx].grade = calcGrade(students[idx].percentage);
+  save(); updateSidebar(); closeModal(); renderRecords(); filterRecords();
+  toast('Record updated successfully ✓','success');
+}
+
+// ── DELETE ──
+function deleteStudent(id) {
+  const s = students.find(x=>x.id===id);
+  if(!s) return;
+  if(!confirm(`Delete record for "${s.name}"?`)) return;
+  students = students.filter(x=>x.id!==id);
+  save(); updateSidebar(); renderRecords(); filterRecords();
+  renderDashboard();
+  toast('Record deleted','info');
+}
+
+// ── SEARCH ──
+function searchById() {
+  const id = parseInt(document.getElementById('sid-input').value);
+  const s = students.find(x=>x.id===id);
+  const r = document.getElementById('search-results');
+  if(!s){ r.innerHTML=`<div class="section-card"><div class="sc-body empty-state"><div class="empty-icon">🔍</div><div class="empty-title">Not found</div><div class="empty-desc">No student with ID ${id}</div></div></div>`; return; }
+  r.innerHTML = renderStudentCard(s);
+}
+
+function searchByName() {
+  const q = document.getElementById('sname-input').value.toLowerCase().trim();
+  const found = students.filter(s=>s.name.toLowerCase().includes(q));
+  const r = document.getElementById('search-results');
+  if(!found.length){ r.innerHTML=`<div class="section-card"><div class="sc-body empty-state"><div class="empty-icon">🔍</div><div class="empty-title">Not found</div><div class="empty-desc">No student matching "${q}"</div></div></div>`; return; }
+  r.innerHTML = found.map(renderStudentCard).join('');
+}
+
+function renderStudentCard(s) {
+  const subjects=['Math','Physics','Chemistry','CS','English'];
+  return `
+  <div class="section-card" style="margin-bottom:12px;">
+    <div class="sc-header">
+      <div class="sc-title"><span class="sc-title-icon icon-teal">👤</span>${s.name}</div>
+      <span class="grade-badge g-${s.grade}" style="width:auto;padding:4px 12px;">${s.grade} · ${fmtPct(s.percentage)}</span>
+    </div>
+    <div class="sc-body">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;">
+        <div><div style="font-size:0.62rem;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;">ID</div><div style="font-family:'Geist Mono',monospace;font-size:0.9rem;font-weight:600;">#${s.id}</div></div>
+        <div><div style="font-size:0.62rem;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;">Age</div><div style="font-size:0.9rem;font-weight:500;">${s.age}</div></div>
+        <div style="grid-column:span 2"><div style="font-size:0.62rem;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;">Branch</div><div style="font-size:0.9rem;font-weight:500;">${s.branch}</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;">
+        ${subjects.map((sub,i)=>`
+          <div style="background:var(--bg2);border-radius:8px;padding:10px;text-align:center;border:1px solid var(--border);">
+            <div style="font-size:0.6rem;color:var(--ink3);margin-bottom:4px;">${sub}</div>
+            <div style="font-family:'Geist Mono',monospace;font-size:1rem;font-weight:600;color:${s.marks[i]>=40?'var(--teal)':'var(--red)'};">${s.marks[i].toFixed(0)}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── STATS ──
+function renderStats() {
+  const n = students.length;
+  const cont = document.getElementById('stats-content');
+  if(n===0){
+    cont.innerHTML=`<div class="empty-state" style="grid-column:span 2;"><div class="empty-icon">📉</div><div class="empty-title">No data yet</div><div class="empty-desc">Add students to see statistics</div></div>`;
+    return;
+  }
+  const avg = students.reduce((a,s)=>a+s.percentage,0)/n;
+  const sorted = [...students].sort((a,b)=>b.percentage-a.percentage);
+  const highest = sorted[0], lowest = sorted[sorted.length-1];
+  const passing = students.filter(s=>s.grade!=='F').length;
+  const gradeCounts = {};
+  GRADES.forEach(g=>gradeCounts[g]=students.filter(s=>s.grade===g).length);
+
+  cont.innerHTML = `
+    <div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+        <div class="stats-block"><div class="sb-label">Total Students</div><div class="sb-value">${n}</div></div>
+        <div class="stats-block"><div class="sb-label">Class Average</div><div class="sb-value">${fmtPct(avg)}</div></div>
+        <div class="stats-block"><div class="sb-label">Highest Score</div><div class="sb-value" style="color:var(--teal)">${fmtPct(highest.percentage)}</div><div class="sb-sub">${highest.name}</div></div>
+        <div class="stats-block"><div class="sb-label">Lowest Score</div><div class="sb-value" style="color:var(--red)">${fmtPct(lowest.percentage)}</div><div class="sb-sub">${lowest.name}</div></div>
+        <div class="stats-block" style="grid-column:span 2"><div class="sb-label">Pass Rate</div><div class="sb-value">${(passing/n*100).toFixed(0)}%</div><div class="sb-sub">${passing} of ${n} students passed</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="section-card">
+        <div class="sc-header"><div class="sc-title"><span class="sc-title-icon icon-teal">◈</span>Grade Distribution</div></div>
+        <div class="sc-body">
+          ${GRADES.map(g=>`
+            <div class="grade-bar-row">
+              <span class="grade-bar-label" style="color:${GRADE_COLORS[g]}">${g}</span>
+              <div class="grade-bar-track">
+                <div class="grade-bar-fill" style="width:${n?gradeCounts[g]/n*100:0}%;background:${GRADE_COLORS[g]};"></div>
+              </div>
+              <span class="grade-bar-count">${gradeCounts[g]}</span>
+            </div>
+          `).join('')}
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+            <div style="font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;font-weight:600;">Grade Scale</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${Object.entries(GRADE_MIN).map(([g,min])=>`<span style="font-family:'Geist Mono',monospace;font-size:0.65rem;padding:3px 9px;border-radius:5px;background:var(--bg2);border:1px solid var(--border);color:${GRADE_COLORS[g]};font-weight:600;">${g}: ≥${min}%</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ── SIDEBAR / QUICK STATS ──
+function updateSidebar() {
+  const n = students.length;
+  document.getElementById('nav-count').textContent = n;
+  document.getElementById('qs-total').textContent = n;
+  if(n===0){
+    ['qs-avg','qs-top','qs-fail'].forEach(id=>document.getElementById(id).textContent='—');
+    return;
+  }
+  const avg = students.reduce((a,s)=>a+s.percentage,0)/n;
+  document.getElementById('qs-avg').textContent = fmtPct(avg);
+  document.getElementById('qs-top').textContent = students.filter(s=>s.grade==='O').length;
+  document.getElementById('qs-fail').textContent = students.filter(s=>s.grade==='F').length;
+}
+
+// ── TOAST ──
+function toast(msg, type='info') {
+  const stack = document.getElementById('toast-stack');
+  const el = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.innerHTML = `<span>${type==='success'?'✓':type==='error'?'✕':'ℹ'}</span>${msg}`;
+  stack.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(20px)';el.style.transition='all 0.3s';setTimeout(()=>el.remove(),300);},3000);
+}
+
+// ── SAMPLE DATA ──
+function loadSample() {
+  if(students.length>0) return;
+  students = [
+    {id:1001,name:'Priya Sharma',age:20,branch:'Computer Science',marks:[92,88,85,95,90],percentage:90,grade:'O'},
+    {id:1002,name:'Rohan Patel',age:21,branch:'Electronics',marks:[78,72,80,75,82],percentage:77.4,grade:'A'},
+    {id:1003,name:'Ananya Rao',age:19,branch:'Computer Science',marks:[65,70,60,72,68],percentage:67,grade:'B'},
+    {id:1004,name:'Vikram Singh',age:22,branch:'Mechanical',marks:[55,50,58,52,60],percentage:55,grade:'C'},
+    {id:1005,name:'Sneha Joshi',age:20,branch:'Civil',marks:[88,84,90,86,92],percentage:88,grade:'A'},
+  ];
+  save();
+}
+
+// INIT
+loadSample();
+updateSidebar();
+renderDashboard();
+</script>
+</body>
+</html>
