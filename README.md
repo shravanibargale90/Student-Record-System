@@ -1,104 +1,63 @@
 # StudentS — Python Student Record Management System
 
-StudentS is a Python-based web application for managing student academic records. It uses Flask for the web interface and SQLite for persistent storage.
-
-## Features
-
-- Login page with default administrator credentials
-- Dashboard with student count, class average and topper
-- Add, view, search, edit and delete student records
-- Five-subject marks entry
-- Automatic percentage and grade calculation
-- SQLite database storage
-- Responsive dark-themed interface
-
-## Preloaded Student Records
-
-The first run creates these four student records:
-
-- Shravani — ID 101
-- Sakshi — ID 102
-- Pragati — ID 103
-- Komal — ID 104
-
-Their age, branch and marks can be filled in after logging in.
+A Python Flask application for managing student records with a browser-based login page, dashboard, search, editing, deletion, and automatic grade calculation.
 
 ## Default Login
 
-| Field | Default value |
-|---|---|
-| Username | `admin` |
-| Password | `admin123` |
+- Username: `admin`
+- Password: `admin123`
 
-Change the default credentials and Flask secret key before using this application outside a local demo.
+Change the default credentials and `app.secret_key` in `app.py` before any public deployment.
 
-## Grade Scale
+## Preloaded Students
 
-| Grade | Percentage |
-|---|---:|
-| O | 90% and above |
-| A | 75%–89.99% |
-| B | 60%–74.99% |
-| C | 50%–59.99% |
-| D | 40%–49.99% |
-| F | Below 40% |
+- 101 — Shravani
+- 102 — Sakshi
+- 103 — Pragati
+- 104 — Komal
 
-## Requirements
+Update their age, branch and subject marks after logging in.
 
-- Python 3.9 or later
-- Flask
+## Features
 
-## Run Locally
+- Login and logout
+- Add, display, search, update and delete student records
+- Five subject marks
+- Automatic percentage and grade calculation
+- Class average and topper summary
+- SQLite database storage
+- Responsive dark interface
 
-1. Extract the project ZIP.
-2. Open a terminal in the project folder.
-3. Install Flask:
+## Run
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+Install Python 3.9 or later, then open a terminal in this folder:
 
-4. Start the application:
+```bash
+pip install -r requirements.txt
+python app.py
+```
 
-   ```bash
-   python app.py
-   ```
+Open `http://127.0.0.1:5000` in your browser.
 
-5. Open `http://127.0.0.1:5000` in your browser.
-6. Sign in with the default credentials above.
+The `students.db` database is created automatically when the application starts.
 
-The SQLite database `students.db` is created automatically on the first run.
+## Files
 
-## Project Structure
+All project files are in this same folder:
 
 ```text
 StudentS-Python/
 ├── app.py
 ├── requirements.txt
-├── README.md
-├── students.db          (created automatically)
-├── templates/
-│   ├── base.html
-│   ├── login.html
-│   ├── dashboard.html
-│   ├── student_form.html
-│   └── search.html
-└── static/
-    └── style.css
+└── README.md
 ```
 
 ## Technologies
 
-- Python
-- Flask
-- SQLite
-- HTML
-- CSS
+Python, Flask, SQLite, HTML and CSS.
 
 ## Developer
 
 Created by Shravani
 
-## Note
-
-This is a learning/demo project. The default login is intentionally simple and is not suitable for production use without password hashing, stronger secret-key configuration, and additional security controls.
+> This is a learning/demo project. The default login is intentionally simple and should be strengthened before real-world use.
