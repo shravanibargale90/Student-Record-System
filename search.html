@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="heading-row">
+    <div><p class="eyebrow">SEARCH</p><h1>Search Results</h1><p class="muted">Results for "{{ term }}"</p></div>
+    <a class="secondary button-link" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Branch</th><th>Percentage</th><th>Grade</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for item in students %}
+                <tr><td>#{{ item.row.id }}</td><td class="student-name">{{ item.row.name }}</td><td>{{ item.row.age or "—" }}</td><td>{{ item.row.branch or "—" }}</td><td>{{ "%.2f"|format(item.percentage) }}%</td><td><span class="grade">{{ item.grade }}</span></td><td><a href="{{ url_for('edit_student', student_id=item.row.id) }}">Edit</a></td></tr>
+            {% else %}
+                <tr><td colspan="7" class="empty">No matching students found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

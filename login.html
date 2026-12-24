@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="login-wrap">
+    <div class="login-card">
+        <div class="logo-mark">S</div>
+        <p class="eyebrow">STUDENT MANAGEMENT</p>
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to manage student records.</p>
+        <form method="POST">
+            <label>Username</label>
+            <input name="username" placeholder="Enter username" required autofocus>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+            <button class="primary full" type="submit">Login</button>
+        </form>
+        <div class="credentials">
+            <strong>Default Login</strong>
+            <span>Username: <b>admin</b></span>
+            <span>Password: <b>admin123</b></span>
+        </div>
+    </div>
+</section>
+{% endblock %}
